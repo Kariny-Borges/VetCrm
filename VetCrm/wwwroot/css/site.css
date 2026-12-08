@@ -185,3 +185,108 @@ a {
     .secao-texto .secao-corpo {
         padding: 10px 16px;
     }
+
+/* ===== TELAS DE LOGIN / RECUPERAÇÃO DE SENHA ===== */
+/* Centraliza o card no meio da tela (na vertical e na horizontal). */
+.auth-wrapper {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--cor-card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+/* Faixa de cima: mesma cor da navbar, com a linha verde embaixo */
+.auth-topo {
+    background-color: var(--cor-nav-fundo);
+    border-bottom: 3px solid var(--cor-primaria);
+    text-align: center;
+    padding: 28px 20px 20px;
+}
+
+.auth-logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background-color: var(--cor-primaria);
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-marca {
+    color: var(--cor-primaria);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.auth-slogan {
+    color: var(--cor-nav-texto);
+    font-size: 0.9rem;
+    margin: 4px 0 0;
+    opacity: 0.8;
+}
+
+.auth-corpo {
+    padding: 28px 32px 32px;
+}
+
+.auth-titulo {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.auth-texto {
+    color: var(--cor-texto-suave);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.auth-rodape {
+    color: var(--cor-texto-suave);
+    font-size: 0.8rem;
+    margin-top: 16px;
+}
+
+/* Botão do olhinho, "grudado" no campo de senha */
+.btn-mostrar-senha {
+    border: 1px solid var(--cor-borda);
+    background-color: #fff;
+    color: #6c757d; /* cinza: cor do icone */
+    display: flex;
+    align-items: center;
+}
+
+    .btn-mostrar-senha:hover {
+        background-color: #f0faf4;
+        color: #212529; /* icone escurece ao passar o mouse */
+    }
+
+/* O resumo de erros só aparece quando tem erro (senão ficaria uma caixa vermelha vazia) */
+.validation-summary-valid {
+    display: none;
+}
+
+    .alert ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+/* No celular, diminui o espaço interno do card */
+@media (max-width: 576px) {
+    .auth-corpo {
+        padding: 20px;
+    }
+}

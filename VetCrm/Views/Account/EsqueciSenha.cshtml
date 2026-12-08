@@ -3,45 +3,57 @@
     ViewData["Title"] = "Esqueci minha senha";
 }
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-5">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h3 class="card-title text-center mb-3">Redefinir senha</h3>
-                <p class="text-muted small text-center">
-                    Informe seu email e a nova senha.
-                </p>
+<div class="auth-wrapper">
+    <div class="auth-card">
 
-                <form asp-action="EsqueciSenha" method="post" autocomplete="off">
-                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+        <!-- faixa escura de cima, com a marca do sistema -->
+        <div class="auth-topo">
+            <div class="auth-logo">🔑</div>
+            <h1 class="auth-marca">VetCrm</h1>
+            <p class="auth-slogan">Recuperação de senha</p>
+        </div>
 
-                    <div class="mb-3">
-                        <label asp-for="Email" class="form-label"></label>
-                        <input asp-for="Email" class="form-control" autocomplete="off" autofocus />
-                        <span asp-validation-for="Email" class="text-danger small"></span>
-                    </div>
+        <div class="auth-corpo">
+            <h5 class="auth-titulo">Redefinir senha</h5>
+            <p class="auth-texto">Informe o email cadastrado e escolha uma nova senha.</p>
 
-                    <div class="mb-3">
-                        <label asp-for="NovaSenha" class="form-label"></label>
-                        <input asp-for="NovaSenha" class="form-control" autocomplete="new-password" />
-                        <span asp-validation-for="NovaSenha" class="text-danger small"></span>
-                    </div>
+            <form asp-action="EsqueciSenha" method="post" autocomplete="off">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2"></div>
 
-                    <div class="mb-3">
-                        <label asp-for="ConfirmarSenha" class="form-label"></label>
-                        <input asp-for="ConfirmarSenha" class="form-control" autocomplete="new-password" />
-                        <span asp-validation-for="ConfirmarSenha" class="text-danger small"></span>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary w-100">Redefinir senha</button>
-                </form>
-
-                <div class="text-center mt-3">
-                    <a asp-action="Login">Voltar ao login</a>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="seuemail@exemplo.com" autocomplete="email" autofocus />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
                 </div>
+
+                <div class="mb-3">
+                    <label asp-for="NovaSenha" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="NovaSenha" class="form-control" placeholder="Mínimo de 4 caracteres" autocomplete="new-password" />
+                        <button type="button" class="btn btn-mostrar-senha" title="Mostrar senha"></button>
+                    </div>
+                    <span asp-validation-for="NovaSenha" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ConfirmarSenha" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="ConfirmarSenha" class="form-control" placeholder="Repita a nova senha" autocomplete="new-password" />
+                        <button type="button" class="btn btn-mostrar-senha" title="Mostrar senha"></button>
+                    </div>
+                    <span asp-validation-for="ConfirmarSenha" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2">Redefinir senha</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <a asp-action="Login" class="small">← Voltar ao login</a>
             </div>
         </div>
     </div>
+
+    <p class="auth-rodape">© @DateTime.Now.Year VetCrm</p>
 </div>
 
 @section Scripts {
